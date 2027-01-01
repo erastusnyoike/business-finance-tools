@@ -1,5 +1,6 @@
 ﻿---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import AdSlot from "../../components/AdSlot.astro";
 
 const fields = [{"id":"revenue","label":"Revenue"},{"id":"cost","label":"Cost of goods sold"}];
 ---
@@ -42,6 +43,10 @@ const fields = [{"id":"revenue","label":"Revenue"},{"id":"cost","label":"Cost of
         </div>
     </div>
 
+    <AdSlot
+        label="Advertisement"
+        code=""
+    />
     <script>
         const button = document.querySelector("#calculate");
         const result = document.querySelector("#result");
@@ -54,3 +59,4 @@ const fields = [{"id":"revenue","label":"Revenue"},{"id":"cost","label":"Cost of
         });
     </script>
 </BaseLayout>
+

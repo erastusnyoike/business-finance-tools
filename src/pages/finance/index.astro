@@ -1,5 +1,6 @@
 ﻿---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import AdSlot from "../../components/AdSlot.astro";
 
 const tools = [
     ["Compound Interest Calculator", "/calculators/compound-interest/", "Estimate future value when interest compounds over time."],
@@ -46,5 +47,11 @@ const tools = [
             </div>
         </div>
     </section>
+
+    <AdSlot
+        label="Advertisement"
+        code=""
+    />
 </BaseLayout>
+
 

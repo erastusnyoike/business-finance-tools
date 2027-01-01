@@ -1,0 +1,49 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const tools = [
+    ["Compound Interest Calculator", "/calculators/compound-interest/", "Estimate future value when interest compounds over time."],
+    ["Simple Interest Calculator", "/calculators/simple-interest/", "Calculate simple interest and total amount."],
+    ["Loan Calculator", "/calculators/loan/", "Estimate monthly payments for a fixed-rate loan."],
+    ["Discount Calculator", "/calculators/discount/", "Calculate discount amounts and final prices."],
+    ["VAT Calculator", "/calculators/vat/", "Calculate VAT and total price from a VAT-exclusive amount."],
+];
+---
+
+<BaseLayout
+    title="Finance Calculators | Business & Finance Tools"
+    description="Free finance calculators for compound interest, simple interest, loans, discounts and VAT."
+>
+    <section class="page-hero">
+        <div class="container">
+            <div class="eyebrow">Finance</div>
+            <h1>Finance calculators</h1>
+            <p>Simple tools for interest, borrowing, discounts and tax calculations.</p>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="cards">
+                {tools.map(([name, href, description]) => (
+                    <a class="card" href={href}>
+                        <h3>{name}</h3>
+                        <p>{description}</p>
+                        <span class="arrow">Open calculator →</span>
+                    </a>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="cta">
+                <div class="eyebrow">Related learning</div>
+                <h2>Build your understanding alongside the calculation.</h2>
+                <p>Explore clear guides explaining key business and finance concepts.</p>
+                <a class="arrow" href="/guides/">Browse Finance Guides →</a>
+            </div>
+        </div>
+    </section>
+</BaseLayout>

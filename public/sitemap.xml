@@ -1,22 +1,23 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>/</loc></url>
-  <url><loc>/calculators/profit-margin/</loc></url>
-  <url><loc>/calculators/markup/</loc></url>
-  <url><loc>/calculators/break-even/</loc></url>
-  <url><loc>/calculators/roi/</loc></url>
-  <url><loc>/calculators/cash-flow/</loc></url>
-  <url><loc>/calculators/compound-interest/</loc></url>
-  <url><loc>/calculators/simple-interest/</loc></url>
-  <url><loc>/calculators/loan/</loc></url>
-  <url><loc>/calculators/discount/</loc></url>
-  <url><loc>/calculators/vat/</loc></url>
-  <url><loc>/guides/</loc></url>
-  <url><loc>/guides/profit-margin-vs-markup/</loc></url>
-  <url><loc>/guides/understanding-break-even/</loc></url>
-  <url><loc>/guides/understanding-roi/</loc></url>
-  <url><loc>/guides/compound-interest-explained/</loc></url>
-  <url><loc>/privacy/</loc></url>
-  <url><loc>/terms/</loc></url>
+  <url><loc>https://business-finance-tools.pages.dev/</loc></url>
+  <url><loc>https://business-finance-tools.pages.dev/calculators/profit-margin/</loc></url>
+  <url><loc>https://business-finance-tools.pages.dev/calculators/markup/</loc></url>
+  <url><loc>https://business-finance-tools.pages.dev/calculators/break-even/</loc></url>
+  <url><loc>https://business-finance-tools.pages.dev/calculators/roi/</loc></url>
+  <url><loc>https://business-finance-tools.pages.dev/calculators/cash-flow/</loc></url>
+  <url><loc>https://business-finance-tools.pages.dev/calculators/compound-interest/</loc></url>
+  <url><loc>https://business-finance-tools.pages.dev/calculators/simple-interest/</loc></url>
+  <url><loc>https://business-finance-tools.pages.dev/calculators/loan/</loc></url>
+  <url><loc>https://business-finance-tools.pages.dev/calculators/discount/</loc></url>
+  <url><loc>https://business-finance-tools.pages.dev/calculators/vat/</loc></url>
+  <url><loc>https://business-finance-tools.pages.dev/guides/</loc></url>
+  <url><loc>https://business-finance-tools.pages.dev/guides/profit-margin-vs-markup/</loc></url>
+  <url><loc>https://business-finance-tools.pages.dev/guides/understanding-break-even/</loc></url>
+  <url><loc>https://business-finance-tools.pages.dev/guides/understanding-roi/</loc></url>
+  <url><loc>https://business-finance-tools.pages.dev/guides/compound-interest-explained/</loc></url>
+  <url><loc>https://business-finance-tools.pages.dev/privacy/</loc></url>
+  <url><loc>https://business-finance-tools.pages.dev/terms/</loc></url>
 </urlset>
+
 

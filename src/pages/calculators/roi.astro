@@ -1,0 +1,56 @@
+﻿---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const fields = [{"id":"gain","label":"Final value"},{"id":"investment","label":"Initial investment"}];
+---
+
+<BaseLayout
+    title="ROI Calculator | Business & Finance Tools"
+    description="Calculate return on investment as a percentage."
+>
+    <div class="calculator-wrap">
+        <div class="calculator">
+            <div class="eyebrow">Free calculator</div>
+            <h1>ROI Calculator</h1>
+            <p>Calculate return on investment as a percentage.</p>
+
+            <div class="form-grid">
+                {fields.map((field) => (
+                    <label>
+                        {field.label}
+                        <input
+                            id={field.id}
+                            type="number"
+                            min="0"
+                            step="any"
+                            placeholder="0"
+                        />
+                    </label>
+                ))}
+            </div>
+
+            <button id="calculate">Calculate</button>
+
+            <div class="result" id="result" aria-live="polite">
+                Enter your figures and select Calculate.
+            </div>
+
+            <div class="explanation">
+                <h2>Formula</h2>
+                <p>ROI = (Final Value − Initial Investment) ÷ Initial Investment × 100.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const button = document.querySelector("#calculate");
+        const result = document.querySelector("#result");
+
+        button?.addEventListener("click", () => {
+            const get = (id) =>
+                Number(document.querySelector("#" + id)?.value) || 0;
+
+            const gain=get("gain"); const investment=get("investment"); const roi=investment ? ((gain-investment)/investment)*100 : 0; result.innerHTML="<strong>"+roi.toFixed(2)+"%</strong>Return on investment";
+        });
+    </script>
+</BaseLayout>

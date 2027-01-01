@@ -1,0 +1,56 @@
+﻿---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const fields = [{"id":"principal","label":"Principal"},{"id":"rate","label":"Annual interest rate (%)"},{"id":"years","label":"Years"}];
+---
+
+<BaseLayout
+    title="Simple Interest Calculator | Business & Finance Tools"
+    description="Calculate simple interest and total amount."
+>
+    <div class="calculator-wrap">
+        <div class="calculator">
+            <div class="eyebrow">Free calculator</div>
+            <h1>Simple Interest Calculator</h1>
+            <p>Calculate simple interest and total amount.</p>
+
+            <div class="form-grid">
+                {fields.map((field) => (
+                    <label>
+                        {field.label}
+                        <input
+                            id={field.id}
+                            type="number"
+                            min="0"
+                            step="any"
+                            placeholder="0"
+                        />
+                    </label>
+                ))}
+            </div>
+
+            <button id="calculate">Calculate</button>
+
+            <div class="result" id="result" aria-live="polite">
+                Enter your figures and select Calculate.
+            </div>
+
+            <div class="explanation">
+                <h2>Formula</h2>
+                <p>Interest = Principal × Rate × Time.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const button = document.querySelector("#calculate");
+        const result = document.querySelector("#result");
+
+        button?.addEventListener("click", () => {
+            const get = (id) =>
+                Number(document.querySelector("#" + id)?.value) || 0;
+
+            const p=get("principal"); const r=get("rate")/100; const t=get("years"); const interest=p*r*t; result.innerHTML="<strong>"+(p+interest).toFixed(2)+"</strong>Total amount · "+interest.toFixed(2)+" interest";
+        });
+    </script>
+</BaseLayout>

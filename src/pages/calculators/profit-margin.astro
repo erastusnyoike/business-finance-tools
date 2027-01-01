@@ -1,0 +1,56 @@
+﻿---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const fields = [{"id":"revenue","label":"Revenue"},{"id":"cost","label":"Cost of goods sold"}];
+---
+
+<BaseLayout
+    title="Profit Margin Calculator | Business & Finance Tools"
+    description="Calculate gross profit and profit margin from revenue and cost."
+>
+    <div class="calculator-wrap">
+        <div class="calculator">
+            <div class="eyebrow">Free calculator</div>
+            <h1>Profit Margin Calculator</h1>
+            <p>Calculate gross profit and profit margin from revenue and cost.</p>
+
+            <div class="form-grid">
+                {fields.map((field) => (
+                    <label>
+                        {field.label}
+                        <input
+                            id={field.id}
+                            type="number"
+                            min="0"
+                            step="any"
+                            placeholder="0"
+                        />
+                    </label>
+                ))}
+            </div>
+
+            <button id="calculate">Calculate</button>
+
+            <div class="result" id="result" aria-live="polite">
+                Enter your figures and select Calculate.
+            </div>
+
+            <div class="explanation">
+                <h2>Formula</h2>
+                <p>Profit = Revenue − Cost. Margin = Profit ÷ Revenue × 100.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const button = document.querySelector("#calculate");
+        const result = document.querySelector("#result");
+
+        button?.addEventListener("click", () => {
+            const get = (id) =>
+                Number(document.querySelector("#" + id)?.value) || 0;
+
+            const revenue=get("revenue"); const cost=get("cost"); const profit=revenue-cost; const margin=revenue ? (profit/revenue)*100 : 0; result.innerHTML="<strong>"+profit.toFixed(2)+"</strong>Profit · "+margin.toFixed(2)+"% margin";
+        });
+    </script>
+</BaseLayout>

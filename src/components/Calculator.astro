@@ -1,0 +1,63 @@
+﻿---
+const {
+    title,
+    description,
+    fields,
+    calculate,
+    formula
+} = Astro.props;
+---
+
+<BaseLayout title={`${title} | Business & Finance Tools`} description={description}>
+    <div class="calculator-wrap">
+        <div class="calculator">
+            <div class="eyebrow">Free calculator</div>
+            <h1>{title}</h1>
+            <p>{description}</p>
+
+            <div class="form-grid">
+                {fields.map((field) => (
+                    <label>
+                        {field.label}
+                        <input
+                            id={field.id}
+                            type="number"
+                            min="0"
+                            step="any"
+                            placeholder={field.placeholder || "0"}
+                        />
+                    </label>
+                ))}
+            </div>
+
+            <button id="calculate">Calculate</button>
+
+            <div class="result" id="result" aria-live="polite">
+                Enter your figures and select Calculate.
+            </div>
+
+            <div class="explanation">
+                <h2>Formula</h2>
+                <p>{formula}</p>
+            </div>
+        </div>
+    </div>
+
+    <script define:vars={{ calculate }}>
+        const button = document.querySelector("#calculate");
+        const result = document.querySelector("#result");
+
+        button?.addEventListener("click", () => {
+            const values = {};
+            document.querySelectorAll("input").forEach((input) => {
+                values[input.id] = Number(input.value) || 0;
+            });
+
+            try {
+                result.innerHTML = calculate(values);
+            } catch {
+                result.textContent = "Please check your inputs.";
+            }
+        });
+    </script>
+</BaseLayout>

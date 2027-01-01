@@ -1,0 +1,36 @@
+﻿# Business & Finance Tools
+
+Business & Finance Tools is a practical collection of free online calculators
+for entrepreneurs, students, professionals and anyone making financial decisions.
+
+## Calculators
+
+- Profit Margin Calculator
+- Markup Calculator
+- Break-Even Calculator
+- ROI Calculator
+- Cash Flow Calculator
+- Compound Interest Calculator
+- Simple Interest Calculator
+- Loan Calculator
+- Discount Calculator
+- VAT Calculator
+
+## Purpose
+
+The calculators provide quick mathematical estimates and educational information.
+Users should verify important financial decisions with appropriate professional
+or official sources.
+
+## Site structure
+
+The main tools are available under `/calculators/`.
+Privacy information is available under `/privacy/`.
+Terms of use are available under `/terms/`.
+
+## Guides
+
+- Profit Margin vs Markup: /guides/profit-margin-vs-markup/
+- Understanding Break-Even: /guides/understanding-break-even/
+- Understanding ROI: /guides/understanding-roi/
+- Compound Interest Explained: /guides/compound-interest-explained/

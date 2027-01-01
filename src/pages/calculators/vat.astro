@@ -1,0 +1,56 @@
+﻿---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const fields = [{"id":"price","label":"Price before VAT"},{"id":"rate","label":"VAT rate (%)"}];
+---
+
+<BaseLayout
+    title="VAT Calculator | Business & Finance Tools"
+    description="Calculate VAT and total price from a VAT-exclusive amount."
+>
+    <div class="calculator-wrap">
+        <div class="calculator">
+            <div class="eyebrow">Free calculator</div>
+            <h1>VAT Calculator</h1>
+            <p>Calculate VAT and total price from a VAT-exclusive amount.</p>
+
+            <div class="form-grid">
+                {fields.map((field) => (
+                    <label>
+                        {field.label}
+                        <input
+                            id={field.id}
+                            type="number"
+                            min="0"
+                            step="any"
+                            placeholder="0"
+                        />
+                    </label>
+                ))}
+            </div>
+
+            <button id="calculate">Calculate</button>
+
+            <div class="result" id="result" aria-live="polite">
+                Enter your figures and select Calculate.
+            </div>
+
+            <div class="explanation">
+                <h2>Formula</h2>
+                <p>VAT = Net Price × VAT Rate. Total = Net Price + VAT.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const button = document.querySelector("#calculate");
+        const result = document.querySelector("#result");
+
+        button?.addEventListener("click", () => {
+            const get = (id) =>
+                Number(document.querySelector("#" + id)?.value) || 0;
+
+            const price=get("price"); const rate=get("rate")/100; const vat=price*rate; result.innerHTML="<strong>"+(price+vat).toFixed(2)+"</strong>Total · "+vat.toFixed(2)+" VAT";
+        });
+    </script>
+</BaseLayout>

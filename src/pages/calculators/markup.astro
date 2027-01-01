@@ -1,0 +1,56 @@
+﻿---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const fields = [{"id":"cost","label":"Cost"},{"id":"selling","label":"Selling price"}];
+---
+
+<BaseLayout
+    title="Markup Calculator | Business & Finance Tools"
+    description="Calculate markup percentage and selling price from cost and selling price."
+>
+    <div class="calculator-wrap">
+        <div class="calculator">
+            <div class="eyebrow">Free calculator</div>
+            <h1>Markup Calculator</h1>
+            <p>Calculate markup percentage and selling price from cost and selling price.</p>
+
+            <div class="form-grid">
+                {fields.map((field) => (
+                    <label>
+                        {field.label}
+                        <input
+                            id={field.id}
+                            type="number"
+                            min="0"
+                            step="any"
+                            placeholder="0"
+                        />
+                    </label>
+                ))}
+            </div>
+
+            <button id="calculate">Calculate</button>
+
+            <div class="result" id="result" aria-live="polite">
+                Enter your figures and select Calculate.
+            </div>
+
+            <div class="explanation">
+                <h2>Formula</h2>
+                <p>Markup = (Selling Price − Cost) ÷ Cost × 100.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const button = document.querySelector("#calculate");
+        const result = document.querySelector("#result");
+
+        button?.addEventListener("click", () => {
+            const get = (id) =>
+                Number(document.querySelector("#" + id)?.value) || 0;
+
+            const cost=get("cost"); const selling=get("selling"); const markup=cost ? ((selling-cost)/cost)*100 : 0; result.innerHTML="<strong>"+markup.toFixed(2)+"%</strong>Markup";
+        });
+    </script>
+</BaseLayout>

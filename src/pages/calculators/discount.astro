@@ -1,0 +1,56 @@
+﻿---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const fields = [{"id":"price","label":"Original price"},{"id":"discount","label":"Discount (%)"}];
+---
+
+<BaseLayout
+    title="Discount Calculator | Business & Finance Tools"
+    description="Calculate a discount amount and final selling price."
+>
+    <div class="calculator-wrap">
+        <div class="calculator">
+            <div class="eyebrow">Free calculator</div>
+            <h1>Discount Calculator</h1>
+            <p>Calculate a discount amount and final selling price.</p>
+
+            <div class="form-grid">
+                {fields.map((field) => (
+                    <label>
+                        {field.label}
+                        <input
+                            id={field.id}
+                            type="number"
+                            min="0"
+                            step="any"
+                            placeholder="0"
+                        />
+                    </label>
+                ))}
+            </div>
+
+            <button id="calculate">Calculate</button>
+
+            <div class="result" id="result" aria-live="polite">
+                Enter your figures and select Calculate.
+            </div>
+
+            <div class="explanation">
+                <h2>Formula</h2>
+                <p>Discount amount = Original Price × Discount Rate.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const button = document.querySelector("#calculate");
+        const result = document.querySelector("#result");
+
+        button?.addEventListener("click", () => {
+            const get = (id) =>
+                Number(document.querySelector("#" + id)?.value) || 0;
+
+            const price=get("price"); const rate=get("discount")/100; const amount=price*rate; const final=price-amount; result.innerHTML="<strong>"+final.toFixed(2)+"</strong>Final price · "+amount.toFixed(2)+" discount";
+        });
+    </script>
+</BaseLayout>

@@ -1,0 +1,56 @@
+﻿---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const fields = [{"id":"inflows","label":"Cash inflows"},{"id":"outflows","label":"Cash outflows"}];
+---
+
+<BaseLayout
+    title="Cash Flow Calculator | Business & Finance Tools"
+    description="Calculate net cash flow from total inflows and outflows."
+>
+    <div class="calculator-wrap">
+        <div class="calculator">
+            <div class="eyebrow">Free calculator</div>
+            <h1>Cash Flow Calculator</h1>
+            <p>Calculate net cash flow from total inflows and outflows.</p>
+
+            <div class="form-grid">
+                {fields.map((field) => (
+                    <label>
+                        {field.label}
+                        <input
+                            id={field.id}
+                            type="number"
+                            min="0"
+                            step="any"
+                            placeholder="0"
+                        />
+                    </label>
+                ))}
+            </div>
+
+            <button id="calculate">Calculate</button>
+
+            <div class="result" id="result" aria-live="polite">
+                Enter your figures and select Calculate.
+            </div>
+
+            <div class="explanation">
+                <h2>Formula</h2>
+                <p>Net Cash Flow = Cash Inflows − Cash Outflows.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const button = document.querySelector("#calculate");
+        const result = document.querySelector("#result");
+
+        button?.addEventListener("click", () => {
+            const get = (id) =>
+                Number(document.querySelector("#" + id)?.value) || 0;
+
+            const inflows=get("inflows"); const outflows=get("outflows"); const net=inflows-outflows; result.innerHTML="<strong>"+net.toFixed(2)+"</strong>Net cash flow";
+        });
+    </script>
+</BaseLayout>

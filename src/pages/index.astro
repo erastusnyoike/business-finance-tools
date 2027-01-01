@@ -1,16 +1,85 @@
----
+﻿---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const business = [
+    ["Profit Margin Calculator", "/calculators/profit-margin/", "Calculate gross profit and profit margin from sales and costs."],
+    ["Markup Calculator", "/calculators/markup/", "Calculate markup percentage and selling price."],
+    ["Break-Even Calculator", "/calculators/break-even/", "Find the sales volume required to cover fixed and variable costs."],
+    ["ROI Calculator", "/calculators/roi/", "Calculate return on investment as a percentage."],
+    ["Cash Flow Calculator", "/calculators/cash-flow/", "Compare cash inflows and outflows."],
+];
+
+const finance = [
+    ["Compound Interest Calculator", "/calculators/compound-interest/", "Estimate growth when interest compounds over time."],
+    ["Simple Interest Calculator", "/calculators/simple-interest/", "Calculate simple interest and total amount."],
+    ["Loan Calculator", "/calculators/loan/", "Estimate monthly loan payments."],
+    ["Discount Calculator", "/calculators/discount/", "Calculate discounts and final prices."],
+    ["VAT Calculator", "/calculators/vat/", "Calculate VAT and VAT-inclusive or exclusive prices."],
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+    title="Free Business & Finance Calculators"
+    description="Free business and finance calculators for profit margins, markup, ROI, loans, interest, VAT and more."
+>
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <div class="eyebrow">Practical tools · Free to use</div>
+                <h1>Make better financial decisions with simple tools.</h1>
+                <p>
+                    Free calculators for entrepreneurs, businesses, students and anyone
+                    who wants clear answers without complicated spreadsheets.
+                </p>
+            </div>
+
+            <div class="hero-card">
+                <span>Available now</span>
+                <strong>10</strong>
+                <span>business &amp; finance calculators</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="business">
+        <div class="container">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">Business</div>
+                    <h2>Business calculators</h2>
+                </div>
+                <p>Understand profitability, pricing, investment returns and business performance.</p>
+            </div>
+
+            <div class="cards">
+                {business.map(([name, href, description]) => (
+                    <a class="card" href={href}>
+                        <h3>{name}</h3>
+                        <p>{description}</p>
+                    </a>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <section id="finance">
+        <div class="container">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">Finance</div>
+                    <h2>Finance calculators</h2>
+                </div>
+                <p>Calculate interest, loans, discounts and taxes with straightforward inputs.</p>
+            </div>
+
+            <div class="cards">
+                {finance.map(([name, href, description]) => (
+                    <a class="card" href={href}>
+                        <h3>{name}</h3>
+                        <p>{description}</p>
+                    </a>
+                ))}
+            </div>
+        </div>
+    </section>
+</BaseLayout>

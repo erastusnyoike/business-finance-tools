@@ -1,0 +1,56 @@
+﻿---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const fields = [{"id":"principal","label":"Principal"},{"id":"rate","label":"Annual interest rate (%)"},{"id":"years","label":"Years"}];
+---
+
+<BaseLayout
+    title="Compound Interest Calculator | Business & Finance Tools"
+    description="Estimate investment growth with compound interest."
+>
+    <div class="calculator-wrap">
+        <div class="calculator">
+            <div class="eyebrow">Free calculator</div>
+            <h1>Compound Interest Calculator</h1>
+            <p>Estimate investment growth with compound interest.</p>
+
+            <div class="form-grid">
+                {fields.map((field) => (
+                    <label>
+                        {field.label}
+                        <input
+                            id={field.id}
+                            type="number"
+                            min="0"
+                            step="any"
+                            placeholder="0"
+                        />
+                    </label>
+                ))}
+            </div>
+
+            <button id="calculate">Calculate</button>
+
+            <div class="result" id="result" aria-live="polite">
+                Enter your figures and select Calculate.
+            </div>
+
+            <div class="explanation">
+                <h2>Formula</h2>
+                <p>A = P(1 + r/n)^(nt). This version compounds annually.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const button = document.querySelector("#calculate");
+        const result = document.querySelector("#result");
+
+        button?.addEventListener("click", () => {
+            const get = (id) =>
+                Number(document.querySelector("#" + id)?.value) || 0;
+
+            const p=get("principal"); const r=get("rate")/100; const t=get("years"); const amount=p*Math.pow(1+r,t); const interest=amount-p; result.innerHTML="<strong>"+amount.toFixed(2)+"</strong>Future value · "+interest.toFixed(2)+" interest";
+        });
+    </script>
+</BaseLayout>

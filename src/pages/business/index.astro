@@ -1,0 +1,49 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const tools = [
+    ["Profit Margin Calculator", "/calculators/profit-margin/", "Calculate gross profit and profit margin from revenue and cost."],
+    ["Markup Calculator", "/calculators/markup/", "Calculate markup percentage and selling price."],
+    ["Break-Even Calculator", "/calculators/break-even/", "Find the sales volume needed to cover fixed and variable costs."],
+    ["ROI Calculator", "/calculators/roi/", "Calculate return on investment as a percentage."],
+    ["Cash Flow Calculator", "/calculators/cash-flow/", "Calculate net cash flow from inflows and outflows."],
+];
+---
+
+<BaseLayout
+    title="Business Calculators | Business & Finance Tools"
+    description="Free business calculators for profit margin, markup, break-even, ROI and cash flow."
+>
+    <section class="page-hero">
+        <div class="container">
+            <div class="eyebrow">Business</div>
+            <h1>Business calculators</h1>
+            <p>Practical tools for pricing, profitability, investment returns and day-to-day business performance.</p>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="cards">
+                {tools.map(([name, href, description]) => (
+                    <a class="card" href={href}>
+                        <h3>{name}</h3>
+                        <p>{description}</p>
+                        <span class="arrow">Open calculator →</span>
+                    </a>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="cta">
+                <div class="eyebrow">Related learning</div>
+                <h2>Understand the numbers behind your decisions.</h2>
+                <p>Read the guides on profit margin, markup, break-even analysis and ROI.</p>
+                <a class="arrow" href="/guides/">Browse Finance Guides →</a>
+            </div>
+        </div>
+    </section>
+</BaseLayout>

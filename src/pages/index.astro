@@ -1,20 +1,20 @@
-﻿---
+---
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const business = [
-    ["Profit Margin Calculator", "/calculators/profit-margin/", "Calculate gross profit and profit margin from sales and costs."],
-    ["Markup Calculator", "/calculators/markup/", "Calculate markup percentage and selling price."],
-    ["Break-Even Calculator", "/calculators/break-even/", "Find the sales volume required to cover fixed and variable costs."],
-    ["ROI Calculator", "/calculators/roi/", "Calculate return on investment as a percentage."],
-    ["Cash Flow Calculator", "/calculators/cash-flow/", "Compare cash inflows and outflows."],
+    ["Profit Margin", "/calculators/profit-margin/", "Measure gross profit and margin from revenue and cost."],
+    ["Markup", "/calculators/markup/", "Calculate markup percentage and selling price."],
+    ["Break-Even", "/calculators/break-even/", "Estimate the sales volume needed to cover costs."],
+    ["ROI", "/calculators/roi/", "Calculate return on investment as a percentage."],
+    ["Cash Flow", "/calculators/cash-flow/", "Compare cash inflows and outflows."],
 ];
 
 const finance = [
-    ["Compound Interest Calculator", "/calculators/compound-interest/", "Estimate growth when interest compounds over time."],
-    ["Simple Interest Calculator", "/calculators/simple-interest/", "Calculate simple interest and total amount."],
-    ["Loan Calculator", "/calculators/loan/", "Estimate monthly loan payments."],
-    ["Discount Calculator", "/calculators/discount/", "Calculate discounts and final prices."],
-    ["VAT Calculator", "/calculators/vat/", "Calculate VAT and VAT-inclusive or exclusive prices."],
+    ["Compound Interest", "/calculators/compound-interest/", "Estimate growth when interest compounds over time."],
+    ["Simple Interest", "/calculators/simple-interest/", "Calculate simple interest and total amount."],
+    ["Loan", "/calculators/loan/", "Estimate monthly payments for a fixed-rate loan."],
+    ["Discount", "/calculators/discount/", "Calculate discounts and final prices."],
+    ["VAT", "/calculators/vat/", "Calculate VAT and VAT-inclusive totals."],
 ];
 ---
 
@@ -28,33 +28,74 @@ const finance = [
                 <div class="eyebrow">Practical tools · Free to use</div>
                 <h1>Make better financial decisions with simple tools.</h1>
                 <p>
-                    Free calculators for entrepreneurs, businesses, students and anyone
-                    who wants clear answers without complicated spreadsheets.
+                    Fast, browser-based calculators for entrepreneurs, businesses,
+                    students and anyone who wants clear answers without complicated spreadsheets.
                 </p>
             </div>
 
             <div class="hero-card">
-                <span>Available now</span>
+                <span>Free tools available</span>
                 <strong>10</strong>
-                <span>business &amp; finance calculators</span>
+                <span>individual calculators across business and finance</span>
             </div>
         </div>
     </section>
 
-    <section id="business">
+    <section>
         <div class="container">
             <div class="section-heading">
                 <div>
-                    <div class="eyebrow">Business</div>
-                    <h2>Business calculators</h2>
+                    <div class="eyebrow">Explore</div>
+                    <h2>Choose a tool collection</h2>
                 </div>
-                <p>Understand profitability, pricing, investment returns and business performance.</p>
+                <p>Each collection has its own page, with every calculator available as a dedicated tool.</p>
             </div>
 
             <div class="cards">
-                {business.map(([name, href, description]) => (
+                <a class="card category-card" href="/business/">
+                    <div class="card-kicker">Business</div>
+                    <h2>Business Calculators</h2>
+                    <p>Pricing, profitability, break-even, investment returns and cash-flow tools for businesses.</p>
+                    <span class="arrow">Explore Business Tools →</span>
+                </a>
+
+                <a class="card category-card" href="/finance/">
+                    <div class="card-kicker">Finance</div>
+                    <h2>Finance Calculators</h2>
+                    <p>Interest, loans, discounts and VAT tools for practical financial calculations.</p>
+                    <span class="arrow">Explore Finance Tools →</span>
+                </a>
+
+                <a class="card category-card" href="/guides/">
+                    <div class="card-kicker">Guides</div>
+                    <h2>Finance Guides</h2>
+                    <p>Plain-language explanations that help you understand the calculations and use them correctly.</p>
+                    <span class="arrow">Read the Guides →</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">Popular tools</div>
+                    <h2>Start calculating</h2>
+                </div>
+                <p>Every calculator opens on its own dedicated page.</p>
+            </div>
+
+            <div class="cards">
+                {business.slice(0, 3).map(([name, href, description]) => (
                     <a class="card" href={href}>
-                        <h3>{name}</h3>
+                        <h3>{name} Calculator</h3>
+                        <p>{description}</p>
+                    </a>
+                ))}
+                {finance.slice(0, 3).map(([name, href, description]) => (
+                    <a class="card" href={href}>
+                        <h3>{name} Calculator</h3>
                         <p>{description}</p>
                     </a>
                 ))}
@@ -62,23 +103,13 @@ const finance = [
         </div>
     </section>
 
-    <section id="finance">
+    <section>
         <div class="container">
-            <div class="section-heading">
-                <div>
-                    <div class="eyebrow">Finance</div>
-                    <h2>Finance calculators</h2>
-                </div>
-                <p>Calculate interest, loans, discounts and taxes with straightforward inputs.</p>
-            </div>
-
-            <div class="cards">
-                {finance.map(([name, href, description]) => (
-                    <a class="card" href={href}>
-                        <h3>{name}</h3>
-                        <p>{description}</p>
-                    </a>
-                ))}
+            <div class="cta">
+                <div class="eyebrow">Learn as you calculate</div>
+                <h2>Need the explanation behind the number?</h2>
+                <p>Browse practical guides covering margins, markup, break-even analysis, ROI and compound interest.</p>
+                <a class="arrow" href="/guides/">Explore the Guides →</a>
             </div>
         </div>
     </section>

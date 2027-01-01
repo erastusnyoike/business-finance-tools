@@ -1,0 +1,42 @@
+﻿---
+interface Props {
+    label?: string;
+    code?: string;
+}
+
+const {
+    label = "Advertisement",
+    code = ""
+} = Astro.props;
+---
+
+{code ? (
+    <aside class="ad-slot" aria-label={label}>
+        <div class="ad-label">{label}</div>
+        <div class="ad-content" set:html={code}></div>
+    </aside>
+) : null}
+
+<style>
+.ad-slot {
+    width: 100%;
+    margin: 32px 0;
+    text-align: center;
+}
+
+.ad-label {
+    margin-bottom: 8px;
+    color: #7a8782;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.ad-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 0;
+}
+</style>

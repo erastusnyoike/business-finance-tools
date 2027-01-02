@@ -2,12 +2,146 @@
 const { title = "Business & Finance Tools", description = "Free business and finance calculators." } = Astro.props;
 const path = Astro.url.pathname;
 const canonicalUrl = new URL(path, "https://business-finance-tools.pages.dev").href;
+const siteUrl = "https://business-finance-tools.pages.dev";
+const siteName = "Business & Finance Tools";
+
 const navItems = [
     ["Home", "/"],
     ["Business", "/business/"],
     ["Finance", "/finance/"],
     ["Guides", "/guides/"],
 ];
+
+const isHome = path === "/";
+const isCalculator = path.startsWith("/calculators/");
+const isGuideArticle = path.startsWith("/guides/") && path !== "/guides/";
+const pathSegments = path.split("/").filter(Boolean);
+
+const breadcrumbItems = [
+    {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: `${siteUrl}/`
+    }
+];
+
+if (isCalculator) {
+    breadcrumbItems.push({
+        "@type": "ListItem",
+        position: 2,
+        name: title,
+        item: canonicalUrl
+    });
+}
+
+if (isGuideArticle) {
+    breadcrumbItems.push({
+        "@type": "ListItem",
+        position: 2,
+        name: "Guides",
+        item: `${siteUrl}/guides/`
+    });
+
+    breadcrumbItems.push({
+        "@type": "ListItem",
+        position: 3,
+        name: title,
+        item: canonicalUrl
+    });
+}
+
+if (!isHome && !isCalculator && !isGuideArticle && pathSegments.length > 0) {
+    breadcrumbItems.push({
+        "@type": "ListItem",
+        position: 2,
+        name: title,
+        item: canonicalUrl
+    });
+}
+
+const schemas = [];
+
+if (isHome) {
+    schemas.push({
+        "@type": "WebSite",
+        "@id": `${siteUrl}/#website`,
+        url: `${siteUrl}/`,
+        name: siteName,
+        description,
+        publisher: {
+            "@id": `${siteUrl}/#organization`
+        }
+    });
+
+    schemas.push({
+        "@type": "Organization",
+        "@id": `${siteUrl}/#organization`,
+        name: siteName,
+        url: `${siteUrl}/`
+    });
+} else if (isCalculator) {
+    schemas.push({
+        "@type": "WebApplication",
+        "@id": `${canonicalUrl}#webapplication`,
+        name: title,
+        url: canonicalUrl,
+        description,
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Any",
+        browserRequirements: "Requires JavaScript-enabled web browser",
+        isAccessibleForFree: true,
+        offers: {
+            "@type": "Offer",
+            price: "0",
+            priceCurrency: "USD"
+        }
+    });
+
+    schemas.push({
+        "@type": "WebPage",
+        "@id": `${canonicalUrl}#webpage`,
+        url: canonicalUrl,
+        name: title,
+        description,
+        breadcrumb: {
+            "@id": `${canonicalUrl}#breadcrumb`
+        }
+    });
+} else if (isGuideArticle) {
+    schemas.push({
+        "@type": "Article",
+        "@id": `${canonicalUrl}#article`,
+        headline: title,
+        description,
+        url: canonicalUrl,
+        mainEntityOfPage: {
+            "@type": "WebPage",
+            "@id": `${canonicalUrl}#webpage`
+        }
+    });
+} else {
+    schemas.push({
+        "@type": "WebPage",
+        "@id": `${canonicalUrl}#webpage`,
+        url: canonicalUrl,
+        name: title,
+        description
+    });
+}
+
+if (!isHome) {
+    schemas.push({
+        "@type": "BreadcrumbList",
+        "@id": `${canonicalUrl}#breadcrumb`,
+        itemListElement: breadcrumbItems
+    });
+}
+
+const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": schemas
+};
 ---
 
 <!doctype html>
@@ -27,6 +161,7 @@ const navItems = [
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)}></script>
 </head>
 
 <body>
@@ -446,5 +581,4 @@ footer {
     .footer-grid { flex-direction: column; }
 }
 </style>
-
 

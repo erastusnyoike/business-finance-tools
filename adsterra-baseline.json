@@ -1,0 +1,42 @@
+﻿{
+    "capturedAtUtc":  "2027-01-02T02:21:23.6053627Z",
+    "production":  "https://business-finance-tools.pages.dev",
+    "deployment":  "https://a048f300.business-finance-tools.pages.dev",
+    "git":  {
+                "branch":  "main",
+                "sha":  "3e7f3200cdde323a956f7994eebcfea731631c0c"
+            },
+    "site":  {
+                 "pages":  20,
+                 "calculators":  10,
+                 "adPages":  18,
+                 "adFreePages":  2,
+                 "homepageHttpStatus":  200,
+                 "homepageHtmlBytes":  6348
+             },
+    "adsterra":  {
+                     "format":  "Native Banner",
+                     "placementId":  "33245422",
+                     "zoneId":  "6335226",
+                     "adultAds":  false,
+                     "popunder":  false,
+                     "socialBar":  false,
+                     "smartlink":  false,
+                     "classicBanner":  false,
+                     "homepageScriptCount":  1,
+                     "homepageContainerCount":  1
+                 },
+    "previousDashboardSnapshot":  {
+                                      "date":  "2027-01-02",
+                                      "impressions":  28,
+                                      "clicks":  10,
+                                      "ctrPercent":  35.714,
+                                      "cpmUsd":  0.006,
+                                      "revenueUsd":  0
+                                  },
+    "measurementPolicy":  {
+                              "changeAdFormatNow":  false,
+                              "changeAdConfigurationNow":  false,
+                              "minimumPurpose":  "Collect additional data before optimization"
+                          }
+}

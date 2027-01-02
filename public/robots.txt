@@ -1,4 +1,4 @@
 ﻿User-agent: *
 Allow: /
 
-Sitemap: /sitemap.xml
+Sitemap: https://business-finance-tools.pages.dev/sitemap.xml

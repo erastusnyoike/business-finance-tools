@@ -1,6 +1,7 @@
 ﻿---
 const { title = "Business & Finance Tools", description = "Free business and finance calculators." } = Astro.props;
 const path = Astro.url.pathname;
+const canonicalUrl = new URL(path, "https://business-finance-tools.pages.dev").href;
 const navItems = [
     ["Home", "/"],
     ["Business", "/business/"],
@@ -17,6 +18,15 @@ const navItems = [
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content="Business & Finance Tools" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
 </head>
 
 <body>
@@ -436,4 +446,5 @@ footer {
     .footer-grid { flex-direction: column; }
 }
 </style>
+
 
